@@ -71,4 +71,4 @@ Then open <http://localhost:3000>.
 - Bass MIDI notes use real bass pitches (E1 = MIDI 28), so playback is an octave below the visual representation. The note _names_ are still right.
 - The fretwise color palette and the "scale note vs arpeggio note vs bebop passing tone" color coding came out of a hand-drawn prototype HTML file. Most of the typography choices (Syne for UI, Space Mono for note labels) date back to that.
 
-MIT. Built by [Charlie Tonneslan](https://charlietonneslan.dev).
+MIT. Built by [Charlie Tonneslan](https://c-tonneslan-portfolio.vercel.app/).
