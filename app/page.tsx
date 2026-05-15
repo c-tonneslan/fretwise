@@ -52,38 +52,40 @@ function readUrlState(search: URLSearchParams) {
   };
 }
 
+// initialUrlState reads from window.location.search on first render. Wrapped in
+// a function so the SSR pass returns the defaults without touching window.
+function initialUrlState() {
+  if (typeof window === "undefined") {
+    return {
+      instrument: DEFAULTS.instrument,
+      tuningId: "standard",
+      rootIdx: DEFAULTS.rootIdx,
+      pattern: DEFAULTS.pattern,
+      labelMode: DEFAULTS.labelMode,
+      fretStart: DEFAULTS.fretStart,
+      fretEnd: DEFAULTS.fretEnd,
+    };
+  }
+  return readUrlState(new URLSearchParams(window.location.search));
+}
+
 export default function HomePage() {
-  const [instrument, setInstrument] = useState<Instrument>(DEFAULTS.instrument);
-  const [tuningId, setTuningId] = useState<string>("standard");
-  const [rootIdx, setRootIdx] = useState<number>(DEFAULTS.rootIdx);
-  const [patternKey, setPatternKey] = useState<string>(DEFAULTS.pattern);
-  const [labelMode, setLabelMode] = useState<LabelMode>(DEFAULTS.labelMode);
+  const initial = initialUrlState();
+  const [instrument, setInstrument] = useState<Instrument>(initial.instrument);
+  const [tuningId, setTuningId] = useState<string>(initial.tuningId);
+  const [rootIdx, setRootIdx] = useState<number>(initial.rootIdx);
+  const [patternKey, setPatternKey] = useState<string>(initial.pattern);
+  const [labelMode, setLabelMode] = useState<LabelMode>(initial.labelMode);
   const [displayMode, setDisplayMode] = useState<DisplayMode>(DEFAULTS.displayMode);
-  const [fretStart, setFretStart] = useState(DEFAULTS.fretStart);
-  const [fretEnd, setFretEnd] = useState(DEFAULTS.fretEnd);
+  const [fretStart, setFretStart] = useState(initial.fretStart);
+  const [fretEnd, setFretEnd] = useState(initial.fretEnd);
   const [manualNotes, setManualNotes] = useState<Set<string>>(new Set());
   const [flashKey, setFlashKey] = useState<string | null>(null);
   const flashTimer = useRef<number | null>(null);
-  const initialized = useRef(false);
-
-  // Hydrate from URL once on mount
-  useEffect(() => {
-    if (initialized.current) return;
-    initialized.current = true;
-    if (typeof window === "undefined") return;
-    const url = readUrlState(new URLSearchParams(window.location.search));
-    setInstrument(url.instrument);
-    setTuningId(url.tuningId);
-    setRootIdx(url.rootIdx);
-    setPatternKey(url.pattern);
-    setLabelMode(url.labelMode);
-    setFretStart(url.fretStart);
-    setFretEnd(url.fretEnd);
-  }, []);
 
   // Sync URL when state changes
   useEffect(() => {
-    if (!initialized.current || typeof window === "undefined") return;
+    if (typeof window === "undefined") return;
     const params = new URLSearchParams();
     params.set("i", instrument);
     params.set("t", tuningId);
@@ -183,7 +185,7 @@ export default function HomePage() {
             fretwise
           </span>
           <span className="text-[var(--text3)] hidden sm:inline" style={{ fontSize: "0.72rem", letterSpacing: "0.05em" }}>
-            // scales · arpeggios · audio
+            {"// scales · arpeggios · audio"}
           </span>
         </div>
         <a
