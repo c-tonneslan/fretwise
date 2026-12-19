@@ -2,7 +2,7 @@
 
 Interactive fretboard editor for guitar and bass. Visualize scales, modes, arpeggios, and bebop vocabulary, then actually hear them through a Karplus-Strong synthesis engine running in your browser.
 
-Live at **[fretwise.vercel.app](https://fretwise.vercel.app)**.
+Live at **[fretwise-neon.vercel.app](https://fretwise-neon.vercel.app)**.
 
 ![D Dorian on a 6-string guitar](docs/fretwise-screenshot.png)
 
